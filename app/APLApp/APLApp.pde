@@ -17,7 +17,8 @@ private static int h;
 private static float th;
 private static float resSize;
 
-private static Scope global = new Scope();
+private static Main.StdSys sys = new Main.StdSys();
+private static Scope global = new Scope(sys);
 private static String res = "";
 private Obj resVal;
 private static String program = "";

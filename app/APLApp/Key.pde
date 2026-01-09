@@ -163,7 +163,7 @@ class Action {
           fullX = -width/20;
           fullY = -height/20;
           fullS = 10;
-          if (resVal instanceof VarArr) resVal = ((VarArr)resVal).materialize();
+          if (resVal instanceof VarArr) resVal = ((VarArr)resVal).get();
           if (resVal instanceof Variable) resVal = ((Variable)resVal).get();
           if (resVal instanceof Fun) initFn();
         break;

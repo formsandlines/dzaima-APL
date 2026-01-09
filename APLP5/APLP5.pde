@@ -2,6 +2,7 @@ import java.util.HashSet;
 import java.io.UnsupportedEncodingException;
 static final Null NULL = Null.NULL;
 Scope global;
+Main.StdSys sys;
 APLP5 thisobj = this;
 boolean inSettings = false;
 APLGraphics mainGraphics;
@@ -12,7 +13,8 @@ void settings() {
   inSettings = true;
   if (args == null) args = new String[]{"ma"};
   
-  global = new Scope();
+  sys = new Main.StdSys();
+  global = new Scope(sys);
   String s;
   try {
     s = new String(loadBytes(args[0]), "UTF-8");
@@ -36,7 +38,7 @@ void exec(String s) {
   try {
     APL.Main.exec(s, global);
   } catch(APLError e) {
-    e.print();
+    e.print(sys);
   } catch (Throwable e) {
     e.printStackTrace();
     throw e;
@@ -47,11 +49,11 @@ void call(Fun f, Value a, Value w) {
   try {
     f.callObj(a, w);
   } catch (APLError e) {
-    e.print();
+    e.print(sys);
     e.printStackTrace();
     throw e;
   } catch (Throwable e) {
-    new NotErrorError("last known function:", null).print();
+    new NotErrorError("last known function:", null).print(sys);
     e.printStackTrace();
     throw e;
   }
@@ -61,7 +63,7 @@ void call(Fun f, Value w) {
   try {
     f.callObj(w);
   } catch (APLError e) {
-    e.print();
+    e.print(sys);
     e.printStackTrace();
     throw e;
   } catch (Throwable e) {
